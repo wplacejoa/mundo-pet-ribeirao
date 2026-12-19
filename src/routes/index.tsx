@@ -1,8 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import logoAmarela from "@/assets/logo-amarela.png";
+import logoEscura from "@/assets/logo-escura.png";
+
 const TITLE = "Ribeirão Mundo Pet | Ração em Ribeirão Preto";
 const DESCRIPTION =
   "Ração e cuidados para cães e gatos em Ribeirão Preto. Entrega no mesmo dia. Peça pelo WhatsApp.";
+
+const LOGO_HEIGHT = 493;
 
 const whatsapp = (text: string) => `https://wa.me/551636201525?text=${text}`;
 
@@ -64,9 +69,15 @@ function Index() {
     <div className="bg-background text-foreground">
       {/* Topo */}
       <header className="sticky top-0 z-50 border-b border-primary/15 bg-primary text-primary-foreground">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <a href="#" className="text-lg font-extrabold tracking-tight sm:text-xl">
-            Ribeirão <span className="text-highlight">Mundo Pet</span>
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+          <a href="#" className="shrink-0">
+            <img
+              src={logoAmarela}
+              alt="Ribeirão Mundo Pet"
+              width={900}
+              height={LOGO_HEIGHT}
+              className="h-12 w-auto sm:h-14"
+            />
           </a>
           <nav className="hidden gap-8 text-sm font-semibold text-primary-foreground/90 md:flex">
             <a href="#categorias" className="transition hover:text-highlight">
@@ -92,8 +103,17 @@ function Index() {
 
       <main>
         {/* Hero */}
-        <section className="bg-primary text-primary-foreground">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-24">
+        <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
+          {/* Marca d'água da logo */}
+          <img
+            src={logoAmarela}
+            alt=""
+            aria-hidden="true"
+            width={900}
+            height={LOGO_HEIGHT}
+            className="pointer-events-none absolute -right-24 -top-6 -z-10 h-auto w-[34rem] max-w-none -rotate-6 opacity-[0.07] sm:w-[44rem] lg:-right-32 lg:top-auto lg:-bottom-20 lg:w-[58rem]"
+          />
+          <div className="mx-auto grid max-w-6xl gap-20 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:items-center lg:py-24">
             <div className="lg:col-span-7">
               <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-highlight/20 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-highlight">
                 <span>Entrega no mesmo dia</span>
@@ -126,7 +146,17 @@ function Index() {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="relative lg:col-span-5">
+              {/* Selo da marca */}
+              <div className="absolute -top-12 right-3 z-10 flex size-28 rotate-6 items-center justify-center rounded-full bg-highlight p-3.5 shadow-xl ring-4 ring-primary sm:-top-14 sm:right-6 sm:size-32 lg:-right-4 lg:-top-16 lg:size-36">
+                <img
+                  src={logoEscura}
+                  alt="Selo Ribeirão Mundo Pet"
+                  width={900}
+                  height={LOGO_HEIGHT}
+                  className="h-auto w-full"
+                />
+              </div>
               <div className="rounded-[1.5rem] border-4 border-highlight bg-background p-7 text-foreground shadow-xl">
                 <p className="text-xs font-extrabold uppercase tracking-widest text-primary">
                   Atendimento rápido
@@ -253,7 +283,15 @@ function Index() {
       </main>
 
       {/* Rodapé */}
-      <footer className="bg-foreground py-8 text-center text-sm text-primary-foreground/70">
+      <footer className="bg-foreground px-4 py-10 text-center text-sm text-primary-foreground/70">
+        <img
+          src={logoAmarela}
+          alt="Ribeirão Mundo Pet"
+          width={900}
+          height={LOGO_HEIGHT}
+          loading="lazy"
+          className="mx-auto mb-5 h-20 w-auto sm:h-24"
+        />
         <p>© 2026 Ribeirão Mundo Pet • Ração em Ribeirão Preto - SP</p>
       </footer>
     </div>
